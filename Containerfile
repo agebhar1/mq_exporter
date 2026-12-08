@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-FROM registry.access.redhat.com/ubi8/ubi-minimal:8.10-1796230907 AS builder
+FROM registry.access.redhat.com/ubi8/ubi-minimal:1796633034 AS builder
 WORKDIR /go/src/github/agebhar1/mq_exporter
 RUN microdnf install tar gzip findutils gcc make git \
     && mkdir /opt/mqm && curl -L https://ibm.biz/IBM-MQC-Redist-LinuxX64targz | tar xzf - -C /opt/mqm/ \
@@ -21,7 +21,7 @@ RUN microdnf install tar gzip findutils gcc make git \
 COPY . ./
 RUN PATH=$PATH:/opt/go/bin make
 
-FROM registry.access.redhat.com/ubi8/ubi-minimal:8.10-1796230907
+FROM registry.access.redhat.com/ubi8/ubi-minimal:1796633034
 WORKDIR /opt/mq_exporter
 COPY --from=builder /go/src/github/agebhar1/mq_exporter/mq_exporter ./
 
